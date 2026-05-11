@@ -1,0 +1,147 @@
+/* ============================================================
+   OVERLAYS & MODALES
+   ============================================================ */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(28, 14, 8, 0.85);
+  backdrop-filter: blur(6px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  animation: fade-in 0.3s ease;
+}
+
+.overlay.hidden { display: none; }
+
+.modal {
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  padding: 2.5rem 3rem;
+  max-width: 480px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 10px 10px 0 var(--clay-deep);
+  position: relative;
+}
+
+.modal-tag {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--clay-deep);
+  color: var(--cream);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  padding: 4px 16px;
+  border-radius: 2px;
+}
+
+.modal h1 {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 900;
+  font-size: 2.8rem;
+  line-height: 1;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.03em;
+}
+
+.modal h2 {
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-size: 3.5rem;
+  color: var(--clay-dark);
+  margin: 0.5rem 0;
+  line-height: 1;
+}
+
+.modal p {
+  font-family: 'Fraunces', serif;
+  font-size: 1rem;
+  color: var(--ink);
+  margin-bottom: 1.5rem;
+  line-height: 1.4;
+}
+
+.modal-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 1.5rem 0;
+  padding: 1rem;
+  background: var(--cream-soft);
+  border: 1px solid var(--ink);
+}
+
+.modal-stats div { text-align: center; }
+
+.modal-stats .label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--clay-deep);
+}
+
+.modal-stats .value {
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-size: 1.6rem;
+  color: var(--ink);
+  margin-top: 0.2rem;
+}
+
+button.cta {
+  background: var(--ink);
+  color: var(--cream);
+  border: 2px solid var(--ink);
+  padding: 0.9rem 2.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 3px;
+  box-shadow: 4px 4px 0 var(--clay-deep);
+  transition: all 0.15s;
+  font-weight: 700;
+}
+
+button.cta:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--clay-deep);
+  background: var(--clay-dark);
+}
+
+button.cta:active {
+  transform: translate(0, 0);
+  box-shadow: 2px 2px 0 var(--clay-deep);
+}
+
+/* Popup de points flottants */
+.points-popup {
+  position: fixed;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 900;
+  font-size: 2rem;
+  color: var(--grass-bright);
+  pointer-events: none;
+  z-index: 50;
+  text-shadow: 2px 2px 0 var(--clay-deep);
+  animation: float-up 1s ease-out forwards;
+}
+
+@media (max-width: 500px) {
+  body { padding: 1vh 1vw; }
+  .modal { padding: 2rem 1.5rem; }
+  .modal h1 { font-size: 2rem; }
+  .modal h2 { font-size: 2.5rem; }
+}

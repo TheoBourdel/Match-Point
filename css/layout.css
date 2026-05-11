@@ -1,0 +1,160 @@
+/* ============================================================
+   LAYOUT & HUD
+   ============================================================ */
+.court {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 720px;
+  max-height: 96vh;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2vh;
+}
+
+/* --- Header --- */
+header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 1.2rem;
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  box-shadow: 6px 6px 0 var(--clay-deep);
+  flex-shrink: 0;
+}
+
+.score-block {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.score-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--clay-deep);
+  margin-bottom: 0.2rem;
+}
+
+.score-value {
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-size: 1.8rem;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.timer { text-align: right; }
+.timer .score-value { color: var(--clay-dark); }
+
+.timer.warning .score-value {
+  color: var(--danger);
+  animation: pulse 0.6s ease-in-out infinite;
+}
+
+.logo {
+  text-align: center;
+  line-height: 0.95;
+}
+
+.logo-main {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 900;
+  font-size: 1.4rem;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+.logo-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.3em;
+  color: var(--clay-deep);
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+/* --- Player card --- */
+.player-card {
+  background: var(--line-white);
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  padding: 1rem 1.5rem;
+  box-shadow: 6px 6px 0 var(--clay-deep);
+  text-align: center;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.player-card::before {
+  content: 'SERVICE';
+  position: absolute;
+  top: -10px;
+  left: 1.5rem;
+  background: var(--ink);
+  color: var(--cream);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.25em;
+  padding: 3px 10px;
+  border-radius: 2px;
+}
+
+.player-name {
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-style: italic;
+  font-size: clamp(1.6rem, 4.5vw, 2.4rem);
+  line-height: 1;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  transition: opacity 0.3s;
+}
+
+.player-name.changing { opacity: 0; }
+
+.player-instruction {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--clay-deep);
+  margin-top: 0.4rem;
+}
+
+/* --- Stats bar --- */
+.stats-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 1.2rem;
+  background: var(--ink);
+  color: var(--cream);
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0 var(--clay-deep);
+  flex-shrink: 0;
+}
+
+.stats-bar span {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.stats-bar b {
+  color: var(--grass-bright);
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-size: 1rem;
+  font-style: italic;
+}
