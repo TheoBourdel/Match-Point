@@ -1,116 +1,113 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Service Gagnant — Quiz Tennis</title>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Match Point — Quiz Tennis</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,900;1,9..144,600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,900;1,9..144,600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/layout.css">
-  <link rel="stylesheet" href="css/grid.css">
-  <link rel="stylesheet" href="css/overlay.css">
-  <link rel="stylesheet" href="css/animations.css">
+        <link rel="stylesheet" href="css/base.css">
+        <link rel="stylesheet" href="css/layout.css">
+        <link rel="stylesheet" href="css/grid.css">
+        <link rel="stylesheet" href="css/overlay.css">
+        <link rel="stylesheet" href="css/animations.css">
 
-  <script type="module" src="js/main.js"></script>
-</head>
-<body>
+        <script type="module" src="js/main.js"></script>
+    </head>
 
-  <main class="court">
+    <body>
+        <main class="court">
+            <header>
+                <div class="score-block">
+                    <div class="score-label">Score</div>
+                    <div class="score-value" id="score">0</div>
+                </div>
 
-    <header>
-      <div class="score-block">
-        <div class="score-label">Score</div>
-        <div class="score-value" id="score">0</div>
-      </div>
+                <div class="logo">
+                    <div class="logo-main">Match Point</div>
+                    <div class="logo-sub">Quiz · Tennis</div>
+                </div>
 
-      <div class="logo">
-        <div class="logo-main">Service Gagnant</div>
-        <div class="logo-sub">Quiz · Tennis</div>
-      </div>
+                <div class="score-block timer" id="timer-block">
+                    <div class="score-label">Temps</div>
+                    <div class="score-value" id="timer">1:30</div>
+                </div>
+            </header>
 
-      <div class="score-block timer" id="timer-block">
-        <div class="score-label">Temps</div>
-        <div class="score-value" id="timer">1:30</div>
-      </div>
-    </header>
+            <section class="player-card">
+                <div class="player-name" id="player-name">—</div>
+                <div class="player-instruction">
+                    Coche une caractéristique correcte pour passer au joueur suivant
+                </div>
+            </section>
 
-    <section class="player-card">
-      <div class="player-name" id="player-name">—</div>
-      <div class="player-instruction">
-        Coche une caractéristique correcte pour passer au joueur suivant
-      </div>
-    </section>
+            <section class="grid-wrapper">
+                <div class="grid" id="grid" role="grid" aria-label="Grille de caractéristiques"></div>
+            </section>
 
-    <section class="grid-wrapper">
-      <div class="grid" id="grid" role="grid" aria-label="Grille de caractéristiques"></div>
-    </section>
+            <footer class="stats-bar">
+                <span>Lignes <b id="lines">0</b></span>
+                <span>Combo <b id="combo">×1</b></span>
+                <span>Bonnes <b id="correct-count">0</b></span>
+            </footer>
+        </main>
 
-    <footer class="stats-bar">
-      <span>Lignes <b id="lines">0</b></span>
-      <span>Combo <b id="combo">×1</b></span>
-      <span>Bonnes <b id="correct-count">0</b></span>
-    </footer>
-
-  </main>
-
-  <!-- Overlay de démarrage -->
-  <div class="overlay" id="start-overlay" role="dialog" aria-modal="true">
-    <div class="modal">
-      <div class="modal-tag">Règles du jeu</div>
-      <h1>Service<br>Gagnant</h1>
-      <p>
-        Un nom de joueur s'affiche. Trouve <b>une caractéristique</b> qui le décrit
-        dans la grille 3×3 — au premier clic correct, on passe au joueur suivant.
-        Complète une <b>ligne entière</b> (3 bonnes réponses alignées) pour la
-        faire disparaître et révéler de nouvelles cases.
-        Tu as <b>1 minute 30</b> pour faire le meilleur score.
-      </p>
-      <div class="modal-stats">
-        <div>
-          <div class="label">+ Bonne</div>
-          <div class="value">100</div>
+        <!-- Overlay de démarrage -->
+        <div class="overlay" id="start-overlay" role="dialog" aria-modal="true">
+            <div class="modal">
+                <div class="modal-tag">Règles du jeu</div>
+                <h1>Match<br>Point</h1>
+                <p>
+                    Un nom de joueur s'affiche. Trouve <b>une caractéristique</b> qui le décrit
+                    dans la grille 3×3 — au premier clic correct, on passe au joueur suivant.
+                    Complète une <b>ligne entière</b> (3 bonnes réponses alignées) pour la
+                    faire disparaître et révéler de nouvelles cases.
+                    Tu as <b>1 minute 30</b> pour faire le meilleur score.
+                </p>
+                <div class="modal-stats">
+                    <div>
+                        <div class="label">+ Bonne</div>
+                        <div class="value">100</div>
+                    </div>
+                    <div>
+                        <div class="label">- Erreur</div>
+                        <div class="value">−50</div>
+                    </div>
+                    <div>
+                        <div class="label">Ligne</div>
+                        <div class="value">+500</div>
+                    </div>
+                </div>
+                <button class="cta" id="start-btn">Commencer le match</button>
+            </div>
         </div>
-        <div>
-          <div class="label">- Erreur</div>
-          <div class="value">−50</div>
-        </div>
-        <div>
-          <div class="label">Ligne</div>
-          <div class="value">+500</div>
-        </div>
-      </div>
-      <button class="cta" id="start-btn">Commencer le match</button>
-    </div>
-  </div>
 
-  <!-- Overlay de fin -->
-  <div class="overlay hidden" id="end-overlay" role="dialog" aria-modal="true">
-    <div class="modal">
-      <div class="modal-tag">Match terminé</div>
-      <h1>Game, set<br>& match</h1>
-      <h2 id="final-score">0</h2>
-      <p id="final-message">Bien joué !</p>
-      <div class="modal-stats">
-        <div>
-          <div class="label">Lignes</div>
-          <div class="value" id="final-lines">0</div>
+        <!-- Overlay de fin -->
+        <div class="overlay hidden" id="end-overlay" role="dialog" aria-modal="true">
+            <div class="modal">
+                <div class="modal-tag">Match terminé</div>
+                <h1>Game, set<br>& match</h1>
+                <h2 id="final-score">0</h2>
+                <p id="final-message">Bien joué !</p>
+                <div class="modal-stats">
+                    <div>
+                        <div class="label">Lignes</div>
+                        <div class="value" id="final-lines">0</div>
+                    </div>
+                    <div>
+                        <div class="label">Bonnes</div>
+                        <div class="value" id="final-correct">0</div>
+                    </div>
+                    <div>
+                        <div class="label">Combo max</div>
+                        <div class="value" id="final-combo">×1</div>
+                    </div>
+                </div>
+                <button class="cta" id="restart-btn">Rejouer</button>
+            </div>
         </div>
-        <div>
-          <div class="label">Bonnes</div>
-          <div class="value" id="final-correct">0</div>
-        </div>
-        <div>
-          <div class="label">Combo max</div>
-          <div class="value" id="final-combo">×1</div>
-        </div>
-      </div>
-      <button class="cta" id="restart-btn">Rejouer</button>
-    </div>
-  </div>
-
-</body>
+    </body>
 </html>
